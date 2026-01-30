@@ -1,0 +1,99 @@
+:root {
+  /* Colores inspirados en Rick and Morty */
+  --portal-green: #44d62c;
+  --toxic-green: #97ce4c;
+  --sci-fi-blue: #00b5cc;
+  --morty-yellow: #f4e04d;
+  --rick-blue: #5ab9ea;
+  --space-purple: #9b4f96;
+  --dark-space: #0a1e2c;
+  --deep-space: #051014;
+  --light-cyan: #a8e6cf;
+  --error-red: #ff6b6b;
+  
+  /* Gradientes */
+  --gradient-portal: linear-gradient(135deg, var(--portal-green) 0%, var(--sci-fi-blue) 100%);
+  --gradient-space: linear-gradient(180deg, var(--deep-space) 0%, var(--dark-space) 100%);
+  
+  /* Tipografía */
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Righteous', cursive;
+  --font-mono: 'Share Tech Mono', monospace;
+  
+  /* Espaciado */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  
+  /* Sombras */
+  --shadow-glow: 0 0 20px rgba(68, 214, 44, 0.3);
+  --shadow-portal: 0 0 30px rgba(68, 214, 44, 0.5), 0 0 60px rgba(0, 181, 204, 0.3);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--gradient-space);
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Efecto de estrellas */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 60% 70%, white, transparent),
+    radial-gradient(1px 1px at 50% 50%, white, transparent);
+  background-size: 200% 200%;
+  opacity: 0.4;
+  pointer-events: none;
+  animation: starfield 60s linear infinite;
+}
+
+@keyframes starfield {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
